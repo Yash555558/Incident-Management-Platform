@@ -1,6 +1,6 @@
 # OpsPulse
 
-Incident management and service monitoring for operations teams. Milestone 2 adds registration and persistent sign-in to the React console. The health endpoint remains public. Services, incidents, logs and alert rules are navigation placeholders.
+Incident management and service monitoring for operations teams. The console supports registration, persistent sign-in and an owner-scoped service registry. The health endpoint remains public. Incidents, logs and alert rules are navigation placeholders. See the [development log](DEVELOPMENT_LOG.md) for verification results.
 
 ## Local setup
 
@@ -43,11 +43,29 @@ Write requests require the configured Origin and the X-OpsPulse header set to 1.
 
 For production use NODE_ENV=production, an HTTPS CLIENT_ORIGIN and same-site HTTPS hosting with /api forwarded to Express. Production cookies require HTTPS. The in-process IP limiter allows 15 credential attempts and 300 total authentication requests per 15 minutes. Configure trusted proxy hops for your actual network before deploying behind a reverse proxy. Multiple API replicas need a shared limiter store.
 
+## Services
+
+Sign in and open /services. Add a name, category and environment. Description, endpoint and comma-separated tags are optional. Endpoints are stored as configuration only. Avoid credentials and tokens in URLs. New services start as Unknown. Use the actions menu to set a status manually, edit configuration or confirm permanent deletion.
+
+All routes below require the session cookie. Writes use the same origin and CSRF header as authentication.
+
+| Method | Path | Success |
+| --- | --- | --- |
+| POST | /api/services | 201 with the created service |
+| GET | /api/services | 200 with services, pagination and summary |
+| GET | /api/services/:id | 200 with one service |
+| PATCH | /api/services/:id | 200 with the updated service |
+| DELETE | /api/services/:id | 204 without a body |
+
+List requests accept search (literal substring in name or description), environment, category, status, page, limit (1 to 100, default 12), sort (updatedAt, createdAt, name or status) and order (asc or desc). The default sort is most recently updated first. Summary counts include all services belonging to the current account. Pagination counts reflect the active filters.
+
+Invalid input returns 400, absent sessions return 401 and rejected CSRF checks return 403. Missing and other users' records both return 404. A duplicate name within the same account and environment returns 409.
+
 ## Health and verification
 
 GET http://localhost:5000/api/health returns 200 when Mongoose is connected and 503 while disconnected. The console checks every 30 seconds and on manual refresh. If the initial database connection fails, correct the connection settings or start MongoDB and restart Express. Missing or malformed configuration stops startup.
 
-- Run `npm test` in server for Jest and Supertest coverage of health and error responses. Authentication tests start an isolated MongoDB process using mongodb-memory-server-core. The first run downloads and caches MongoDB 8.0.12 unless MONGOMS_SYSTEM_BINARY points to a local executable. No application data is used.
+- Run `npm test` in server for Jest and Supertest coverage of health and error responses. Authentication and service tests start an isolated MongoDB process using mongodb-memory-server-core. The first run downloads and caches MongoDB 8.0.12 unless MONGOMS_SYSTEM_BINARY points to a local executable. No application data is used.
 - Run `npm test` in client for Vitest and React Testing Library checks with mocked API responses.
 - Run `npm start` in server to launch without watch mode.
 - Run `npm run build` in client to generate the production bundle.
@@ -57,4 +75,4 @@ GET http://localhost:5000/api/health returns 200 when Mongoose is connected and 
 - client/src contains the React Router shell, Axios health hook and Tailwind styles.
 - server/src/app.js assembles Express without opening a socket. server.js owns startup and shutdown.
 - Routes dispatch to controllers. Services handle domain logic. Configuration isolates environment validation and Mongoose access.
-- Middleware normalizes errors. Models persist users and sessions. Zod validators check authentication requests.
+- Middleware normalizes errors. Models persist users, sessions and services. Zod validators check authentication and service requests.

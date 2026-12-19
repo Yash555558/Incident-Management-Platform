@@ -1,12 +1,18 @@
 // @vitest-environment jsdom
 import { afterEach, expect, test, vi } from 'vitest'
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import AuthProvider from './Auth'
 
 const api = vi.hoisted(() => ({ get: vi.fn(), post: vi.fn() }))
 vi.mock('axios', () => ({ default: { create: () => api } }))
+vi.mock('./services/catalog', async importOriginal => ({
+  ...await importOriginal(),
+  api: { get: async () => ({ data: {
+    services: [], summary: { total: 0, counts: {} }, pagination: { total: 0, page: 1, pages: 0 },
+  } }) },
+}))
 vi.mock('./useHealth', () => ({ useHealth: () => [{}, vi.fn()] }))
 
 const session = { data: { user: { fullName: 'Alex Morgan' } } }
@@ -42,7 +48,8 @@ test('an expired session redirects on tab focus', async () => {
   api.get.mockResolvedValueOnce(session).mockRejectedValue(unauthorized)
   mount('/services')
   await screen.findByRole('heading', { name: 'Services' })
-  window.dispatchEvent(new Event('focus'))
+  await screen.findByText('Register your first service')
+  fireEvent(window, new Event('focus'))
   await screen.findByRole('heading', { name: 'Welcome back' })
   expect(screen.getByRole('status').textContent).toMatch(/expired/)
 })

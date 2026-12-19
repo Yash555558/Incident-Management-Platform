@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
-import { Link, NavLink, useLocation, Navigate } from 'react-router-dom'
+import { Link, NavLink, useMatch, useLocation, Navigate } from 'react-router-dom'
 import { Activity, ArrowUpRight, BellRing, ChevronRight, CircleAlert, Database,
   LayoutDashboard, Menu, RefreshCw, ScrollText, Server, Waypoints, X } from 'lucide-react'
+import Services from './services/Services'
 import { useAuth } from './useAuth'
 import { useHealth } from './useHealth'
 
@@ -77,7 +78,8 @@ export default function App() {
   const drawer = useRef(null)
   const { pathname } = useLocation()
   const [health, refresh] = useHealth()
-  const page = pages.find(([path]) => path === pathname)
+  const services = useMatch('/services/:id?')
+  const page = pages.find(([path]) => path === (services ? '/services' : pathname))
   useEffect(() => { drawer.current?.open && drawer.current.close() }, [pathname])
   if (!page) return <Navigate to="/" replace />
   const [, name, Icon, description] = page
@@ -96,6 +98,7 @@ export default function App() {
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-5 py-8 sm:p-10">
+        {services ? <Services id={services.params.id} /> : <>
         <div className="mb-7 flex items-center justify-between">
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{name}</h1>
           {!description && <button onClick={refresh} disabled={health.checking}
@@ -109,6 +112,7 @@ export default function App() {
           <p className="mt-2 text-sm text-slate-400">This module is planned for a later milestone.</p>
           <Link to="/" className="mt-6 inline-block text-sm text-emerald-300">Back to overview</Link>
         </section> : <Overview health={health} />}
+        </>}
       </main>
     </div>
   </>
