@@ -11,6 +11,7 @@ async function start() {
     process.exitCode = 1
     return
   }
+  app.locals.config = config
   const server = app.listen(config.PORT, error => {
     if (error) {
       console.error('Could not listen on port', config.PORT)

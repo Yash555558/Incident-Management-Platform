@@ -4,6 +4,9 @@ exports.notFound = (req, res) => res.status(404).json({ error: 'Route not found'
 
 exports.handleError = (err, req, res, next) => {
   if (res.headersSent) return next(err)
+  if (err.code === 11000 && err.keyPattern?.email) {
+    return res.status(409).json({ error: 'This email is already registered.' })
+  }
   if (err instanceof ZodError) {
     return res.status(400).json({ error: 'Invalid input', fields: err.issues.map(i => i.path.join('.')) })
   }

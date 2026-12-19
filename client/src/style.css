@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+.auth-bg {
+  background: radial-gradient(ellipse at 50% 0%, #11353988, transparent 65%),
+              radial-gradient(#233049 0.7px, transparent 1px) 0 0 / 24px 24px;
+}
+
 body {
   background: #090f1b;
   color: #edf3fc;

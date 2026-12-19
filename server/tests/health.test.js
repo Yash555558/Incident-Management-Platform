@@ -17,7 +17,10 @@ test('unknown routes return JSON', async () => {
 })
 
 test('invalid JSON returns a safe error', async () => {
-  await request(app).post('/api').type('json').send('{').expect(400, { error: 'Invalid JSON' })
+  const origin = 'http://localhost:5173'
+  app.locals.config = { CLIENT_ORIGIN: origin }
+  await request(app).post('/api').set('Origin', origin).set('X-OpsPulse', '1')
+    .type('json').send('{').expect(400, { error: 'Invalid JSON' })
 })
 
 test('unexpected errors hide details', async () => {

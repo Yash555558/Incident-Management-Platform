@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation, Navigate } from 'react-router-dom'
 import { Activity, ArrowUpRight, BellRing, ChevronRight, CircleAlert, Database,
   LayoutDashboard, Menu, RefreshCw, ScrollText, Server, Waypoints, X } from 'lucide-react'
+import { useAuth } from './useAuth'
 import { useHealth } from './useHealth'
 
 const pages = [
@@ -72,11 +73,12 @@ function Overview({ health: { api, db, time } }) {
 }
 
 export default function App() {
+  const { user, logout, busy } = useAuth()
   const drawer = useRef(null)
   const { pathname } = useLocation()
   const [health, refresh] = useHealth()
   const page = pages.find(([path]) => path === pathname)
-  useEffect(() => { drawer.current?.close() }, [pathname])
+  useEffect(() => { drawer.current?.open && drawer.current.close() }, [pathname])
   if (!page) return <Navigate to="/" replace />
   const [, name, Icon, description] = page
   return <>
@@ -87,7 +89,11 @@ export default function App() {
     <div className="lg:ml-60">
       <header className="flex h-16 items-center gap-3 border-b border-slate-800 px-5 text-sm sm:px-10">
         <button className="lg:hidden" aria-label="Open navigation" onClick={() => drawer.current.showModal()}><Menu /></button>
-        <span className="text-slate-400">OpsPulse</span><ChevronRight size={15} />{name}
+        <span className="text-slate-400">OpsPulse</span><ChevronRight size={15} /><span className="truncate">{name}</span>
+        <div className="ml-auto flex min-w-fit items-center gap-4">
+          <span className="hidden max-w-48 truncate text-slate-400 sm:block">{user.fullName}</span>
+          <button disabled={busy} onClick={logout} className="text-emerald-300 disabled:opacity-60">{busy ? 'Signing out...' : 'Sign out'}</button>
+        </div>
       </header>
       <main className="mx-auto max-w-6xl px-5 py-8 sm:p-10">
         <div className="mb-7 flex items-center justify-between">
