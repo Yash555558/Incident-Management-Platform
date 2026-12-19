@@ -26,5 +26,8 @@ exports.update = async (req, res) => {
 }
 
 exports.remove = async (req, res) => {
+  if (req.user.isDemoTemplate) {
+    return res.status(403).json({ error: 'Shared demo template cannot be deleted. Use Launch Interactive Demo for an isolated workspace.' })
+  }
   respond(res, await services.remove(req.user._id, schema.id.parse(req.params.id)), true)
 }

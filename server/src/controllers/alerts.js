@@ -24,6 +24,9 @@ exports.save = async (req, res) => {
   respond(res, await service.saveRule(req.user._id, ruleId, input), true, ruleId ? 200 : 201)
 }
 exports.remove = async (req, res) => {
+  if (req.user.isDemoTemplate) {
+    return res.status(403).json({ error: 'Shared demo template cannot be deleted. Use Launch Interactive Demo for an isolated workspace.' })
+  }
   respond(res, await service.remove(req.user._id, id.parse(req.params.id)), true, 204)
 }
 exports.transition = resolve => async (req, res) => {

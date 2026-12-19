@@ -71,6 +71,32 @@ export default function AuthProvider() {
     }
   }
 
+  async function launchDemo() {
+    setBusy(true)
+    try {
+      const { data } = await api.post('/demo', {})
+      setUser(data.user)
+      setNotice('Interactive demo workspace ready.')
+    } catch (error) {
+      throw new Error(error.response?.data?.error || 'Unable to launch demo workspace. Please try again.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function resetDemo() {
+    setBusy(true)
+    try {
+      await api.post('/demo/reset', {})
+      setNotice('Demo workspace reset to initial template.')
+      window.location.reload()
+    } catch (error) {
+      setNotice(error.response?.data?.error || 'Unable to reset demo workspace.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
   async function logout() {
     setBusy(true)
     try {
@@ -88,7 +114,7 @@ export default function AuthProvider() {
   }
 
   if (loading) return <p role="status" className="grid min-h-dvh place-items-center">Checking session...</p>
-  return <Auth.Provider value={{ user, authenticate, logout, busy }}>
+  return <Auth.Provider value={{ user, authenticate, launchDemo, resetDemo, logout, busy }}>
     <Routes>
       {['login', 'register'].map(action => <Route key={action} path={'/' + action}
         element={user ? <Navigate replace to="/" /> : <AuthPage key={action} action={action} />} />)}

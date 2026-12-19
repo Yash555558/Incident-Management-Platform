@@ -38,7 +38,7 @@ function Sidebar({ close }) {
 }
 
 export default function App() {
-  const { user, logout, busy } = useAuth()
+  const { user, logout, resetDemo, busy } = useAuth()
   const drawer = useRef(null)
   const { pathname } = useLocation()
   const [health, refresh] = useHealth()
@@ -57,7 +57,12 @@ export default function App() {
       <header className="flex h-16 items-center gap-3 border-b border-slate-800 px-5 text-sm sm:px-10">
         <button className="lg:hidden" aria-label="Open navigation" onClick={() => drawer.current.showModal()}><Menu /></button>
         <span className="text-slate-400">OpsPulse</span><ChevronRight size={15} /><span className="truncate">{name}</span>
-        <div className="ml-auto flex min-w-fit items-center gap-4">
+        <div className="ml-auto flex min-w-fit items-center gap-3 sm:gap-4">
+          {user.isDemo && <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 text-xs font-medium text-amber-200">
+            Demo Workspace
+          </span>}
+          {user.isDemo && !user.isDemoTemplate && <button type="button" disabled={busy} onClick={resetDemo}
+            className="text-xs text-slate-400 hover:text-slate-200 disabled:opacity-60">Reset demo</button>}
           <span className="hidden max-w-48 truncate text-slate-400 sm:block">{user.fullName}</span>
           <button disabled={busy} onClick={logout} className="text-emerald-300 disabled:opacity-60">{busy ? 'Signing out...' : 'Sign out'}</button>
         </div>

@@ -1,4 +1,5 @@
 const auth = require('../services/auth')
+const demo = require('../services/demo')
 const schemas = require('../validators/auth')
 
 function options(req) {
@@ -30,4 +31,15 @@ exports.me = (req, res) => res.json({ user: req.user.publicProfile() })
 exports.logout = async (req, res) => {
   await auth.revoke(req.sessionId)
   res.clearCookie('opspulse', options(req)).sendStatus(204)
+}
+
+exports.demo = async (req, res) => {
+  const user = await demo.launchDemoSession()
+  return signIn(req, res, user, 201)
+}
+
+exports.resetDemo = async (req, res) => {
+  const result = await demo.resetDemoWorkspace(req.user)
+  if (result.forbidden) return res.status(403).json({ error: 'Only isolated demo workspaces can be reset.' })
+  res.json({ ok: true })
 }

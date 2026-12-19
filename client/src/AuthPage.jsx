@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Activity, ArrowRight, Eye, EyeOff, LoaderCircle, LockKeyhole, Mail, UserRound } from 'lucide-react'
+import { Activity, ArrowRight, Check, Copy, Eye, EyeOff, LoaderCircle, LockKeyhole, Mail, Play, UserRound } from 'lucide-react'
 import { useAuth } from './useAuth'
 
 function Field({ label, icon: Icon, children, ...props }) {
@@ -16,10 +16,30 @@ function Field({ label, icon: Icon, children, ...props }) {
 
 export default function AuthPage({ action }) {
   const register = action === 'register'
-  const { authenticate, busy } = useAuth()
+  const { authenticate, launchDemo, busy } = useAuth()
   const [visible, setVisible] = useState(false)
   const [error, setError] = useState('')
+  const [copied, setCopied] = useState('')
   const title = register ? 'Create account' : 'Sign in'
+
+  async function copy(label, value) {
+    try {
+      await navigator.clipboard?.writeText(value)
+      setCopied(label)
+      setTimeout(() => setCopied(''), 1800)
+    } catch {
+      setCopied('')
+    }
+  }
+
+  async function startDemo() {
+    setError('')
+    try {
+      await launchDemo()
+    } catch (err) {
+      setError(err.message)
+    }
+  }
 
   async function submit(event) {
     event.preventDefault()
@@ -65,6 +85,35 @@ export default function AuthPage({ action }) {
             {register ? 'Sign in' : 'Create account'}
           </Link>
         </p>
+        {!register && <div className="mt-7 rounded-2xl border border-emerald-400/25 bg-[#0b1423] p-4 text-sm">
+          <div className="flex items-center justify-between gap-2">
+            <p className="label text-emerald-300">Interactive demo</p>
+            <span className="text-[11px] text-slate-400">Isolated workspace</span>
+          </div>
+          <p className="mt-1.5 text-xs text-slate-400">
+            Explore pre-populated services, 360+ logs, alert rules, incidents, and analytics immediately.
+          </p>
+          <div className="mt-3 space-y-2 rounded-xl border border-slate-800 bg-[#090f1b] p-3 font-mono text-xs text-slate-300">
+            <div className="flex items-center justify-between gap-2">
+              <span className="truncate"><span className="text-slate-500">Email:</span> demo@opspulse.com</span>
+              <button type="button" onClick={() => copy('email', 'demo@opspulse.com')}
+                aria-label="Copy demo email" className="shrink-0 text-slate-400 hover:text-emerald-300">
+                {copied === 'email' ? <Check size={14} className="text-emerald-300" /> : <Copy size={14} />}
+              </button>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="truncate"><span className="text-slate-500">Password:</span> OpsPulseDemo2026!</span>
+              <button type="button" onClick={() => copy('password', 'OpsPulseDemo2026!')}
+                aria-label="Copy demo password" className="shrink-0 text-slate-400 hover:text-emerald-300">
+                {copied === 'password' ? <Check size={14} className="text-emerald-300" /> : <Copy size={14} />}
+              </button>
+            </div>
+          </div>
+          <button type="button" disabled={busy} onClick={startDemo}
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-400/15 py-2.5 text-sm font-semibold text-emerald-200 hover:bg-emerald-400/25 disabled:opacity-60">
+            <Play size={15} /> Launch Interactive Demo
+          </button>
+        </div>}
       </section>
     </div>
   </main>

@@ -10,6 +10,7 @@ import {
 } from 'recharts'
 import { api, date as formatDate, tones } from '../alerts/catalog'
 import { statuses as incidentStatuses } from '../incidents/shared'
+import { useAuth } from '../useAuth'
 
 const RANGES = [
   ['24h', 'Last 24h'],
@@ -76,11 +77,15 @@ function SkeletonCard() {
 }
 
 export default function Dashboard({ health = {}, onRefreshHealth }) {
+  const auth = useAuth()
+  const isDemo = Boolean(auth?.user?.isDemo)
   const [range, setRange] = useState('7d')
   const [customFrom, setCustomFrom] = useState('')
   const [customTo, setCustomTo] = useState('')
   const [appliedCustom, setAppliedCustom] = useState(null)
   const [revision, setRevision] = useState(0)
+  const [simulating, setSimulating] = useState(false)
+  const [simNotice, setSimNotice] = useState('')
   const [state, setState] = useState({ loading: true, error: '', data: null })
 
   const queryString = range === 'custom' && appliedCustom
@@ -138,6 +143,20 @@ export default function Dashboard({ health = {}, onRefreshHealth }) {
   function refreshAll() {
     setRevision(n => n + 1)
     onRefreshHealth?.()
+  }
+
+  async function simulateIncident() {
+    setSimulating(true)
+    setSimNotice('')
+    try {
+      const { data } = await api.post('/dashboard/simulate-incident', {})
+      setSimNotice(`Simulated ${data.logsIngested} ERROR logs for ${data.serviceName} (${data.ruleName}).`)
+      refreshAll()
+    } catch (err) {
+      setSimNotice(err.response?.data?.error || 'Could not simulate incident.')
+    } finally {
+      setSimulating(false)
+    }
   }
 
   const ov = state.data?.overview
@@ -213,7 +232,7 @@ export default function Dashboard({ health = {}, onRefreshHealth }) {
     </form>}
 
     {/* Quick Actions */}
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap items-center gap-2">
       <Link to="/services" className="secondary py-2 text-xs">
         <Plus size={14} className="text-emerald-300" /> Register service
       </Link>
@@ -223,6 +242,11 @@ export default function Dashboard({ health = {}, onRefreshHealth }) {
       <Link to="/incidents" className="secondary py-2 text-xs">
         <CircleAlert size={14} className="text-rose-300" /> Report incident
       </Link>
+      {isDemo && <button type="button" disabled={simulating} onClick={simulateIncident}
+        className="primary py-2 text-xs">
+        <Activity size={14} /> {simulating ? 'Simulating...' : 'Simulate Incident'}
+      </button>}
+      {simNotice && <span role="status" className="text-xs text-emerald-300">{simNotice}</span>}
     </div>
 
     {/* Error state */}

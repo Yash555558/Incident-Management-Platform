@@ -12,6 +12,7 @@ async function start() {
     return
   }
   app.locals.config = config
+  if (config.NODE_ENV === 'production') app.set('trust proxy', 1)
   const server = app.listen(config.PORT, error => {
     if (error) {
       console.error('Could not listen on port', config.PORT)

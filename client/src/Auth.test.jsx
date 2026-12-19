@@ -81,3 +81,16 @@ test.each(['register', 'login'])('%s validates input and opens overview', async 
   expect(api.post).toHaveBeenCalledWith('/' + action, expect.objectContaining({ email: 'alex@example.com' }))
   await screen.findByRole('heading', { name: 'Overview' })
 })
+
+test('one-click interactive demo button authenticates and opens demo overview', async () => {
+  api.get.mockRejectedValue(unauthorized)
+  api.post.mockResolvedValue({
+    data: { user: { fullName: 'OpsPulse Demo Visitor', isDemo: true, isDemoTemplate: false } },
+  })
+  mount('/login')
+  await screen.findByText('demo@opspulse.com')
+  expect(screen.getByText('OpsPulseDemo2026!')).toBeTruthy()
+  await userEvent.click(screen.getByRole('button', { name: 'Launch Interactive Demo' }))
+  expect(api.post).toHaveBeenCalledWith('/demo', {})
+  await screen.findByText('Demo Workspace')
+})

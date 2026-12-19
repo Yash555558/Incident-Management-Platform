@@ -18,6 +18,8 @@ router.use((req, res, next) => {
 router.use(limit(300))
 router.post('/register', credentials, controller.register)
 router.post('/login', credentials, controller.login)
+router.post('/demo', limit(10), controller.demo)
+router.post('/demo/reset', requireUser, controller.resetDemo)
 router.get('/me', requireUser, controller.me)
 router.post('/logout', requireUser, controller.logout)
 module.exports = router

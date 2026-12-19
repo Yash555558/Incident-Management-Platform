@@ -1,5 +1,10 @@
+const { z } = require('zod')
 const dashboard = require('../services/dashboard')
+const demo = require('../services/demo')
 const { rangeQuery, resolveWindow } = require('../validators/dashboard')
+const { id } = require('../validators/services')
+
+const simulateSchema = z.strictObject({ serviceId: id.optional() })
 
 exports.overview = async (req, res) => {
   const window = resolveWindow(rangeQuery.parse(req.query))
@@ -27,4 +32,12 @@ exports.logDistribution = async (req, res) => {
 
 exports.recentActivity = async (req, res) => {
   res.json(await dashboard.recentActivity(req.user._id))
+}
+
+exports.simulateIncident = async (req, res) => {
+  const { serviceId } = simulateSchema.parse(req.body || {})
+  const result = await demo.simulateIncident(req.user, serviceId)
+  if (result.forbidden) return res.status(403).json({ error: 'Simulation is only available in demo workspaces.' })
+  if (result.notFound) return res.status(404).json({ error: 'Service not found.' })
+  res.status(201).json(result)
 }
