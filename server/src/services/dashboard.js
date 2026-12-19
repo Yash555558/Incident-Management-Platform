@@ -43,7 +43,7 @@ function buildBuckets({ from, to, granularity }) {
 
 function toCountMap(rows) {
   const map = new Map()
-  for (const row of rows || []) map.set(row._id, row.count)
+  for (const row of rows || []) map.set(String(row._id), row.count)
   return map
 }
 
@@ -271,8 +271,8 @@ exports.serviceHealth = async (owner) => {
     category: s.category,
     status: s.status,
     statusSource: 'manual',
-    activeIncidents: incMap.get(s._id) || incGroups.find(g => String(g._id) === String(s._id))?.count || 0,
-    activeAlerts: alertGroups.find(g => String(g._id) === String(s._id))?.count || 0,
+    activeIncidents: incMap.get(String(s._id)) || 0,
+    activeAlerts: alertMap.get(String(s._id)) || 0,
     lastActivityAt: logMap.get(String(s._id)) || null,
     updatedAt: s.updatedAt,
   }))

@@ -61,3 +61,11 @@ Added automatic correlation by owner, service and rule, independent manual incid
 - Replaced static Overview in `client/src/App.jsx` with `client/src/dashboard/Dashboard.jsx` featuring KPI cards, MTTA/MTTR indicators, Recharts incident trends, alert severity donut, log volume/error area chart, service health table (explicitly labeled as manual status), recent incident activity, recent critical alerts, quick actions, `AbortController` cancellation, loading skeletons, empty state, and error retry.
 - Added development-only `server/scripts/demo-seed.js` (`npm run demo:seed`) scoped to a dedicated demo user.
 - Verified 58/58 backend tests (`tests/dashboard.test.js` + all existing suites), 21/21 frontend tests (`src/dashboard/Dashboard.test.jsx` + all existing suites), and Vite production build (`client/dist`).
+
+## Milestone 8 — QA, Security Hardening & E2E Verification
+
+- Audited backend routes, middleware, services, validators, models, and frontend components.
+- Added HTTP security headers in `server/src/app.js` and fast-fail `503` DB unavailability guards in `server/src/routes/index.js` and `server/src/routes/ingest.js`.
+- Fixed `ObjectId` map key normalization in `server/src/services/dashboard.js` (`toCountMap`).
+- Added `server/tests/e2e-security.test.js` covering security headers, DB unavailability `503` responses, and the full 17-step end-to-end workflow.
+- Verified `npm audit --omit=dev` (0 vulnerabilities in `server` and `client`), 61/61 backend tests (9/9 suites), 21/21 frontend tests (6/6 files), Vite production build, and secret-free `git status` (`server/.env` ignored).
