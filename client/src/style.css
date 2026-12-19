@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+body {
+  background: #090f1b;
+  color: #edf3fc;
+  font-family: Inter, system-ui, sans-serif;
+}
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid #5eead4; outline-offset: 3px; }
+@layer components {
+  .panel { @apply rounded-2xl border border-slate-800 bg-[#101a2b] transition-colors; }
+  .label { @apply text-xs font-semibold uppercase tracking-[0.15em] text-slate-400; }
+}
+.gridlines {
+  position: absolute;
+  inset: 0 0 32% 48%;
+  color: #34d399;
+  background-image: linear-gradient(#29405466 1px, transparent 1px),
+                    linear-gradient(90deg, #29405466 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(90deg, transparent, black 40%);
+}
+@media (max-width: 760px) {
+  .gridlines { opacity: .12; }
+}

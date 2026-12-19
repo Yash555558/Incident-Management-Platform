@@ -1,0 +1,14 @@
+const { ZodError } = require('zod')
+
+exports.notFound = (req, res) => res.status(404).json({ error: 'Route not found' })
+
+exports.handleError = (err, req, res, next) => {
+  if (res.headersSent) return next(err)
+  if (err instanceof ZodError) {
+    return res.status(400).json({ error: 'Invalid input', fields: err.issues.map(i => i.path.join('.')) })
+  }
+  if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'Invalid JSON' })
+  if (err.type === 'entity.too.large') return res.status(413).json({ error: 'Payload too large' })
+  console.error('Unhandled request error', req.method, err.name)
+  res.status(500).json({ error: 'Internal server error' })
+}
