@@ -1,8 +1,16 @@
+const engine = require('./alertEvaluation')
 const Service = require('../models/Service')
 const Log = require('../models/Log')
 
 exports.ingest = async (service, event) => {
   const log = await Log.create({ ...event, service, timestamp: event.timestamp ?? new Date() })
+  try {
+    await engine.evaluate(log)
+  } catch (error) {
+    console.error('Alert evaluation failed', log.id, error.name, Array.isArray(error.cause) ? error.cause : [])
+    await Log.updateOne({ _id: log._id }, { $set: { evaluationFailedAt: new Date() } })
+      .catch(() => console.error('Could not mark failed evaluation', log.id))
+  }
   return { id: log.id, ingestedAt: log.ingestedAt }
 }
 

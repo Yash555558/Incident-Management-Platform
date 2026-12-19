@@ -10,7 +10,10 @@ async function run() {
     ['ERROR', 'Payment sandbox returned a gateway timeout'],
     ['FATAL', 'Demo worker stopped after exhausting its retry budget'],
   ]
-  for (const [severity, message] of events) {
+  const count = process.argv[2]
+  if (count && !/^(?:[1-9]|[1-4][0-9]|50)$/.test(count)) throw new Error('Use 1 to 50 ERROR events.')
+  const batch = count ? Array(Number(count)).fill(events.find(([level]) => level === 'ERROR')) : events
+  for (const [severity, message] of batch) {
     const response = await fetch('http://127.0.0.1:' + PORT + '/api/ingest/logs', {
       method: 'POST', redirect: 'error', signal: AbortSignal.timeout(10000),
       headers: { 'Content-Type': 'application/json', 'X-API-Key': OPSPULSE_DEMO_KEY },

@@ -7,6 +7,7 @@ const schema = new mongoose.Schema({
   message: { type: String, maxlength: 4096, required: true },
   timestamp: { type: Date, required: true },
   ingestedAt: { type: Date, default: Date.now, immutable: true },
+  evaluationFailedAt: { type: Date, select: false },
   metadata: mongoose.Schema.Types.Mixed,
   requestId: { type: String, maxlength: 128 },
   source: { type: String, maxlength: 128 },
@@ -14,5 +15,6 @@ const schema = new mongoose.Schema({
 
 schema.index({ service: 1, timestamp: -1, _id: -1 })
 schema.index({ service: 1, severity: 1, timestamp: -1, _id: -1 })
+schema.index({ service: 1, severity: 1, ingestedAt: -1, _id: -1 })
 schema.statics.levels = levels
 module.exports = mongoose.model('Log', schema)

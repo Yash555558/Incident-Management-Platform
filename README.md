@@ -1,10 +1,10 @@
 # OpsPulse
 
-Incident management and service monitoring for operations teams. The console supports registration, persistent sign-in and an owner-scoped service registry. The health endpoint remains public. The [log ingestion guide](docs/log-ingestion.md) covers service keys, the Log Explorer, Postman requests and local demo events. Incidents and alert rules are navigation placeholders. See the [development log](DEVELOPMENT_LOG.md) for verification results.
+Incident management and service monitoring for operations teams. The console supports registration, persistent sign-in and an owner-scoped service registry. The health endpoint remains public. The [log ingestion guide](docs/log-ingestion.md) covers service keys, the Log Explorer, Postman requests and local demo events. [Automated alerts](docs/alerts.md) explains threshold rules, the Alert Center, testing and failure recovery. Incident management is planned. See the [development log](DEVELOPMENT_LOG.md) for verification results.
 
 ## Local setup
 
-Use Node.js 22.13+ on the 22.x line, npm and either a running local MongoDB instance or MongoDB Atlas.
+Use Node.js 22.13+ on the 22.x line, npm and either MongoDB 6.0+ locally or on MongoDB Atlas.
 
 In a PowerShell terminal from the repository root, run the following once on a fresh checkout.
 
@@ -75,4 +75,4 @@ GET http://localhost:5000/api/health returns 200 when Mongoose is connected and 
 - client/src contains the React Router shell, Axios health hook and Tailwind styles.
 - server/src/app.js assembles Express without opening a socket. server.js owns startup and shutdown.
 - Routes dispatch to controllers. Services handle domain logic. Configuration isolates environment validation and Mongoose access.
-- Middleware normalizes errors. Models persist users, sessions, services and logs. Zod validators check authentication, service and log requests.
+- Middleware normalizes errors. Models persist users, sessions, services, logs, alert rules and alerts. Zod validators check authentication, service and log requests.

@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, useMatch, useLocation, Navigate } from 'react-router-dom'
 import { Activity, ArrowUpRight, BellRing, ChevronRight, CircleAlert, Database,
-  LayoutDashboard, Menu, RefreshCw, ScrollText, Server, Waypoints, X } from 'lucide-react'
+  ListChecks, LayoutDashboard, Menu, RefreshCw, ScrollText, Server, Waypoints, X } from 'lucide-react'
+import Alerts from './alerts/Alerts'
 import LogExplorer from './logs/LogExplorer'
 import Services from './services/Services'
 import { useAuth } from './useAuth'
@@ -12,7 +13,8 @@ const pages = [
   ['/services', 'Services', Waypoints, 'Track the applications your team operates.'],
   ['/incidents', 'Incidents', CircleAlert, 'Investigate disruptions and follow their resolution.'],
   ['/logs', 'Log Explorer', ScrollText, 'Search application events across your services.'],
-  ['/alerts', 'Alert rules', BellRing, 'Define when an event should open an incident.'],
+  ['/alert-rules', 'Alert Rules', ListChecks, 'Set thresholds for incoming service logs.'],
+  ['/alerts', 'Alert Center', BellRing, 'Review, acknowledge and resolve detections.'],
 ]
 
 function Sidebar({ close }) {
@@ -99,7 +101,8 @@ export default function App() {
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-5 py-8 sm:p-10">
-        {pathname === '/logs' ? <LogExplorer /> : services ? <Services id={services.params.id} /> : <>
+        {pathname === '/alert-rules' || pathname === '/alerts' ?
+          <Alerts key={pathname} rules={pathname === '/alert-rules'} /> : pathname === '/logs' ? <LogExplorer /> : services ? <Services id={services.params.id} /> : <>
         <div className="mb-7 flex items-center justify-between">
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{name}</h1>
           {!description && <button onClick={refresh} disabled={health.checking}

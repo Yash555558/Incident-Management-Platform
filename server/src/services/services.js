@@ -1,3 +1,4 @@
+const Rule = require('../models/AlertRule')
 const Log = require('../models/Log')
 const Service = require('../models/Service')
 const { statuses, collation } = require('../config/services')
@@ -10,7 +11,9 @@ exports.create = async (owner, input) => {
 exports.find = (owner, _id) => Service.findOne({ owner, _id })
 exports.remove = async (owner, _id) => {
   const service = await Service.findOneAndDelete({ owner, _id })
-  if (service) await Log.deleteMany({ service: service._id })
+  if (service) await Promise.all([
+    Rule.deleteMany({ owner, service: service._id }), Log.deleteMany({ service: service._id }),
+  ])
   return service
 }
 exports.update = (owner, _id, changes) => Service.findOneAndUpdate(
