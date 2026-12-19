@@ -4,6 +4,7 @@ import axios from 'axios'
 import App from './App'
 import AuthPage from './AuthPage'
 import { Auth } from './useAuth'
+import { Toaster } from '@/components/ui/sonner'
 
 const api = axios.create({
   baseURL: '/api/auth', withCredentials: true, timeout: 12000,
@@ -113,13 +114,35 @@ export default function AuthProvider() {
     setNotice('Signed out.')
   }
 
-  if (loading) return <p role="status" className="grid min-h-dvh place-items-center">Checking session...</p>
-  return <Auth.Provider value={{ user, authenticate, launchDemo, resetDemo, logout, busy }}>
-    <Routes>
-      {['login', 'register'].map(action => <Route key={action} path={'/' + action}
-        element={user ? <Navigate replace to="/" /> : <AuthPage key={action} action={action} />} />)}
-      <Route path="*" element={user ? <App /> : <Navigate replace to="/login" />} />
-    </Routes>
-    {notice && <div role="status" className="panel fixed right-4 bottom-4 left-4 z-50 px-5 py-4 text-sm shadow-xl sm:left-auto">{notice}</div>}
-  </Auth.Provider>
+  if (loading) {
+    return (
+      <p role="status" className="grid min-h-dvh place-items-center bg-background text-sm text-muted-foreground">
+        Checking session...
+      </p>
+    )
+  }
+
+  return (
+    <Auth.Provider value={{ user, authenticate, launchDemo, resetDemo, logout, busy }}>
+      <Routes>
+        {['login', 'register'].map(action => (
+          <Route
+            key={action}
+            path={'/' + action}
+            element={user ? <Navigate replace to="/" /> : <AuthPage key={action} action={action} />}
+          />
+        ))}
+        <Route path="*" element={user ? <App /> : <Navigate replace to="/login" />} />
+      </Routes>
+      {notice && (
+        <div
+          role="status"
+          className="fixed right-4 bottom-4 left-4 z-50 rounded-md border border-border bg-card px-4 py-3 text-xs text-foreground shadow-xl sm:left-auto sm:max-w-sm"
+        >
+          {notice}
+        </div>
+      )}
+      <Toaster />
+    </Auth.Provider>
+  )
 }

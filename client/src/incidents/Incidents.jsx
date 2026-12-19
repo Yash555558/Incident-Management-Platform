@@ -28,7 +28,7 @@ function ManualForm({ services, close }) {
   return <dialog ref={dialog} aria-labelledby="new-title" onCancel={event => {
     event.preventDefault()
     if (!busy) close()
-  }} className="panel m-auto max-h-[90dvh] w-[min(94vw,32rem)] text-slate-100 backdrop:bg-black/70">
+  }} className="panel m-auto max-h-[90dvh] w-[min(94vw,32rem)] text-zinc-100 backdrop:bg-black/70">
     <form className="space-y-4 p-6 text-sm" onSubmit={submit}>
       <h2 id="new-title" className="text-xl font-semibold">New incident</h2>
       <label>Incident title<input name="title" className="control" maxLength={160} required pattern=".*\S.*" /></label>
@@ -83,7 +83,7 @@ export default function Incidents() {
 
   return <div className="space-y-5">
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <h1 className="text-3xl font-semibold tracking-tight">Incidents</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">Incidents</h1>
       <div className="flex gap-2">
         <button className="secondary" aria-label="Refresh" onClick={() => setRevision(n => n + 1)}><RefreshCw size={17} /></button>
         <button className="primary" disabled={!services.length} onClick={() => setCreating(true)}><Plus size={16} />New incident</button>
@@ -92,8 +92,8 @@ export default function Incidents() {
     <section aria-label="Workspace totals" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {Object.entries({ OPEN: 'Open', INVESTIGATING: 'Investigating', CRITICAL: 'Unresolved critical', RESOLVED: 'Resolved' })
         .map(([field, label]) => <div className="panel p-4" key={field}>
-          <p className="text-xs text-slate-400">{label}</p>
-          <p className={'mt-2 text-2xl font-semibold ' + (field === 'CRITICAL' ? 'text-rose-300' : '')}>{data?.counts[field] ?? '-'}</p>
+          <p className="text-xs text-zinc-400">{label}</p>
+          <p className={'mt-2 text-2xl font-semibold ' + (field === 'CRITICAL' ? 'text-red-400' : '')}>{data?.counts[field] ?? '-'}</p>
         </div>)}
     </section>
     <form role="search" className="flex gap-2" onSubmit={e => {
@@ -119,26 +119,26 @@ export default function Incidents() {
         <option value="desc">Newest first</option><option value="asc">Oldest first</option>
       </select>
     </div>
-    {params.size > 0 && <button className="text-sm text-emerald-300" onClick={() => setParams({})}>Reset filters</button>}
+    {params.size > 0 && <button className="text-sm text-emerald-400" onClick={() => setParams({})}>Reset filters</button>}
     {error ? <p role="alert" className="text-amber-300">{error}</p> : !data ?
       <div className="panel h-48 motion-safe:animate-pulse" role="status"><span className="sr-only">Loading incidents</span></div>
       : !data.incidents.length ? <section className="panel space-y-3 p-10 text-center">
-        <CircleAlert className="mx-auto text-emerald-300" /><h2>No matching incidents</h2>
-        {!services.length ? <Link className="text-emerald-300" to="/services">Register a service first</Link> :
-          <p className="text-sm text-slate-400">Create an incident manually or configure a threshold in Alert Rules.</p>}
+        <CircleAlert className="mx-auto text-emerald-400" /><h2>No matching incidents</h2>
+        {!services.length ? <Link className="text-emerald-400" to="/services">Register a service first</Link> :
+          <p className="text-sm text-zinc-400">Create an incident manually or configure a threshold in Alert Rules.</p>}
       </section> : <div className="panel overflow-hidden">
         <table className="block w-full table-fixed text-left text-sm xl:table">
-          <thead className="hidden bg-slate-800/50 text-xs text-slate-400 xl:table-header-group"><tr>
+          <thead className="hidden bg-zinc-900/90 text-xs text-zinc-400 xl:table-header-group"><tr>
             {['Incident', 'Service', 'Severity / status', 'Created', 'Age / duration'].map(label =>
               <th className="p-4 first:w-[28%] last:w-[14%]" key={label}>{label}</th>)}
           </tr></thead>
-          <tbody className="block divide-y divide-slate-800 xl:table-row-group">
-            {data.incidents.map(item => <tr key={item._id} className="grid gap-3 p-4 wrap-anywhere hover:bg-slate-800/40 xl:table-row">
+          <tbody className="block divide-y divide-zinc-800/80 xl:table-row-group">
+            {data.incidents.map(item => <tr key={item._id} className="grid gap-3 p-4 wrap-anywhere hover:bg-zinc-900/60 xl:table-row">
               <td className="xl:p-4"><Link to={'/incidents/' + item._id} className="hover:underline">
-                <span className="mb-1 block font-mono text-xs text-emerald-300">{item.reference}</span>{item.title}</Link></td>
-              <td className="xl:p-4">{item.serviceName}<span className="block text-xs text-slate-400">{item.environment}</span></td>
+                <span className="mb-1 block font-mono text-xs text-emerald-400">{item.reference}</span>{item.title}</Link></td>
+              <td className="xl:p-4">{item.serviceName}<span className="block text-xs text-zinc-400">{item.environment}</span></td>
               <td className="xl:p-4"><Badges item={item} /></td>
-              <td className="text-xs text-slate-400 xl:p-4">{date(item.createdAt)}</td>
+              <td className="text-xs text-zinc-400 xl:p-4">{date(item.createdAt)}</td>
               <td className="xl:p-4"><span className="xl:hidden">{item.resolvedAt ? 'Duration' : 'Age'} </span><Age item={item} /></td>
             </tr>)}
           </tbody>

@@ -4,10 +4,10 @@ import { X } from 'lucide-react'
 
 export const api = axios.create({ baseURL: '/api/logs', withCredentials: true, timeout: 12000 })
 export const levels = {
-  DEBUG: 'bg-slate-700/50 text-slate-200',
-  INFO: 'bg-sky-400/10 text-sky-300',
+  DEBUG: 'bg-zinc-800/80 text-zinc-200',
+  INFO: 'bg-blue-500/10 text-blue-300',
   WARN: 'bg-amber-400/10 text-amber-300',
-  ERROR: 'bg-rose-400/10 text-rose-300',
+  ERROR: 'bg-red-500/10 text-red-400',
   FATAL: 'bg-fuchsia-400/10 text-fuchsia-300',
 }
 export const timestamp = value => new Date(value).toLocaleString()
@@ -34,7 +34,7 @@ export function LogDetail({ id, close }) {
   }, [id])
 
   return <dialog ref={dialog} aria-labelledby="event-title" onCancel={close}
-    className="panel m-auto max-h-[90dvh] w-[min(94vw,42rem)] space-y-5 p-6 text-sm wrap-anywhere text-slate-100 backdrop:bg-black/70">
+    className="panel m-auto max-h-[90dvh] w-[min(94vw,42rem)] space-y-5 p-6 text-sm wrap-anywhere text-zinc-100 backdrop:bg-black/70">
     <div className="flex justify-between">
       <h2 id="event-title" className="text-xl font-semibold">Event details</h2>
       <button aria-label="Close details" onClick={close}><X size={20} /></button>
@@ -50,7 +50,7 @@ export function LogDetail({ id, close }) {
         ].map(([label, value]) => <div key={label}><dt className="label mb-1">{label}</dt><dd>{value || 'Not supplied'}</dd></div>)}
       </dl>
       <h3 className="label">Metadata</h3>
-      <pre className="rounded-xl bg-slate-950 p-4 text-xs leading-5 whitespace-pre-wrap text-emerald-200">{JSON.stringify(log.metadata ?? {}, null, 2)}</pre>
+      <pre className="rounded-xl bg-zinc-950 p-4 text-xs leading-5 whitespace-pre-wrap text-emerald-400">{JSON.stringify(log.metadata ?? {}, null, 2)}</pre>
     </>}
   </dialog>
 }

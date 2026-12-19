@@ -8,11 +8,11 @@ export const icons = {
 export const categories = Object.keys(icons)
 export const environments = ['Production', 'Staging', 'Development']
 export const tones = {
-  Operational: 'text-emerald-300 bg-emerald-400/10',
-  Degraded: 'text-amber-300 bg-amber-400/10',
-  Down: 'text-rose-300 bg-rose-400/10',
-  Maintenance: 'text-sky-300 bg-sky-400/10',
-  Unknown: 'text-slate-300 bg-slate-400/10',
+  Operational: 'border border-emerald-500/25 bg-emerald-500/10 text-emerald-300',
+  Degraded: 'border border-amber-500/25 bg-amber-500/10 text-amber-300',
+  Down: 'border border-red-500/25 bg-red-500/10 text-red-300',
+  Maintenance: 'border border-blue-500/25 bg-blue-500/10 text-blue-300',
+  Unknown: 'border border-zinc-700 bg-zinc-800/60 text-zinc-300',
 }
 export const statuses = Object.keys(tones)
 export const api = axios.create({

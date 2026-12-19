@@ -2,16 +2,16 @@ import { useEffect, useState } from 'react'
 import { tones } from '../alerts/catalog'
 
 export const statuses = {
-  OPEN: 'bg-rose-400/10 text-rose-300',
-  ACKNOWLEDGED: 'bg-amber-400/10 text-amber-300',
-  INVESTIGATING: 'bg-sky-400/10 text-sky-300',
-  RESOLVED: 'bg-emerald-400/10 text-emerald-300',
+  OPEN: 'border border-red-500/25 bg-red-500/10 text-red-300',
+  ACKNOWLEDGED: 'border border-amber-500/25 bg-amber-500/10 text-amber-300',
+  INVESTIGATING: 'border border-blue-500/25 bg-blue-500/10 text-blue-300',
+  RESOLVED: 'border border-emerald-500/25 bg-emerald-500/10 text-emerald-300',
 }
 
 export function Badges({ item }) {
-  return <div className="flex flex-wrap gap-2 text-xs font-semibold">
-    <span className={'rounded-md px-2 py-1 ' + tones[item.severity]}>{item.severity}</span>
-    <span className={'rounded-md px-2 py-1 ' + statuses[item.status]}>{item.status}</span>
+  return <div className="flex flex-wrap gap-1.5 font-mono text-[11px] font-medium">
+    <span className={'rounded-md px-2 py-0.5 ' + tones[item.severity]}>{item.severity}</span>
+    <span className={'rounded-md px-2 py-0.5 ' + statuses[item.status]}>{item.status}</span>
   </div>
 }
 

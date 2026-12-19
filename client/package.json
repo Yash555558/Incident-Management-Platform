@@ -9,13 +9,21 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@tanstack/react-table": "^9.3.1",
     "axios": "^1.22.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
     "lucide-react": "^1.94.0",
+    "radix-ui": "^1.9.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-is": "^19.3.1",
     "react-router-dom": "^7.18.8",
-    "recharts": "^3.11.3"
+    "recharts": "^3.11.3",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3",
+    "tw-animate-css": "^1.5.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

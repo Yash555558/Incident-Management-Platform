@@ -34,7 +34,7 @@ function Filters({ params, change, clear }) {
         <option value="status:asc">Status A-Z</option>
       </select>
     </div>
-    {params.size > 0 && <button onClick={clear} className="text-sm text-emerald-300 hover:underline">Reset filters and sort</button>}
+    {params.size > 0 && <button onClick={clear} className="text-sm text-emerald-400 hover:underline">Reset filters and sort</button>}
   </div>
 }
 
@@ -53,7 +53,7 @@ export default function ServiceList({ data, params, setParams, open, children })
   return <div className="space-y-6">
     <section aria-label="All service counts" className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
       {['Total', ...statuses].map(key => <div key={key} className="panel px-4 py-4">
-        <div className="flex items-center gap-2 text-xs text-slate-300">
+        <div className="flex items-center gap-2 text-xs text-zinc-300">
           <span className={'size-2 rounded-full bg-current! ' + (tones[key] || 'text-white')} />{key}
         </div>
         <p className="mt-2 text-2xl font-semibold tabular-nums">{summary ? key === 'Total' ? summary.total : summary.counts[key] : '-'}</p>
@@ -62,13 +62,13 @@ export default function ServiceList({ data, params, setParams, open, children })
     <Filters params={params} change={change} clear={clear} />
     {children}
     {pagination && <>
-      <p className="text-sm text-slate-400">{pagination.total} matching {pagination.total === 1 ? 'service' : 'services'}</p>
+      <p className="text-sm text-zinc-400">{pagination.total} matching {pagination.total === 1 ? 'service' : 'services'}</p>
       {services.length ? <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {services.map(item => <ServiceCard key={item._id} item={item} open={open} />)}
       </div> : <section className="panel space-y-3 px-6 py-12 text-center">
-        <Waypoints className="mx-auto text-emerald-300" />
+        <Waypoints className="mx-auto text-emerald-400" />
         <h2 className="text-lg font-semibold">{summary.total ? 'No matching services' : 'Register your first service'}</h2>
-        <p className="text-sm text-slate-400">{summary.total ? 'Try a different search or clear the filters.' : 'Add an API, database or application to your workspace.'}</p>
+        <p className="text-sm text-zinc-400">{summary.total ? 'Try a different search or clear the filters.' : 'Add an API, database or application to your workspace.'}</p>
         <button className="secondary mx-auto" onClick={summary.total ? clear : () => open({ action: 'create' })}>
           {summary.total ? 'Clear filters' : 'Get started'}
         </button>

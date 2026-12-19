@@ -53,7 +53,8 @@ OpsPulse addresses these problems by connecting authenticated log ingestion dire
 | Layer | Technology | Purpose |
 | --- | --- | --- |
 | Frontend | React 19, Vite 7, React Router 7 | Single-page operations console |
-| Styling & Icons | Tailwind CSS v4, Lucide React | Dark-slate UI design system & accessible icons |
+| Styling & Icons | Tailwind CSS v4, shadcn/ui (Radix UI), Lucide React, Sonner, cmdk | Dark-first zinc design system, accessible primitives, keyboard command palette, and toasts |
+| UI Components | Magic UI-inspired Grid Pattern & Number Ticker (MIT) | Subtle auth grid background and reduced-motion-safe KPI counters |
 | Data Visualization | Recharts 3 | Incident trends, alert donut, log volume charts |
 | HTTP Client | Axios | API requests with `AbortController` & CSRF header |
 | Backend | Node.js 22.13+, Express 5 | REST API, middleware, routing |
