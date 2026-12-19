@@ -1,3 +1,4 @@
+const sync = require('./incidentSync')
 const Alert = require('../models/Alert')
 const Rule = require('../models/AlertRule')
 const Log = require('../models/Log')
@@ -23,7 +24,7 @@ async function evaluateRule(rule, service, log) {
     { lastDetectedAt: now, matchingCount: { $lte: result.matchingCount } },
   ] }
   const snapshot = {
-    title: rule.name, description: rule.description, severity: rule.severity,
+    incidentPending: true, title: rule.name, description: rule.description, severity: rule.severity,
     logSeverity: rule.logSeverity, threshold: rule.threshold, windowMinutes: rule.windowMinutes,
     serviceName: service.name, environment: service.environment, firstTriggeredAt: now, status: 'ACTIVE',
   }
@@ -34,6 +35,7 @@ async function evaluateRule(rule, service, log) {
     if (error.code !== 11000 || !error.keyPattern?.rule) throw error
     await Alert.updateOne(fresh, { $set: detection })
   }
+  await sync.reconcile(rule.owner, rule._id)
 }
 
 exports.evaluate = async log => {
@@ -47,7 +49,8 @@ exports.evaluate = async log => {
     if (!service.owner.equals(rule.owner)) continue
     try {
       await evaluateRule(rule, service, log)
-    } catch {
+    } catch (error) {
+      console.error('Rule evaluation or incident association failed', rule.id || rule._id, error.name, error.code)
       failures.push(rule._id)
     }
   }

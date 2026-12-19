@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react'
 import { Link, NavLink, useMatch, useLocation, Navigate } from 'react-router-dom'
 import { Activity, ArrowUpRight, BellRing, ChevronRight, CircleAlert, Database,
   ListChecks, LayoutDashboard, Menu, RefreshCw, ScrollText, Server, Waypoints, X } from 'lucide-react'
+import Incidents from './incidents/Incidents'
+import IncidentDetail from './incidents/IncidentDetail'
 import Alerts from './alerts/Alerts'
 import LogExplorer from './logs/LogExplorer'
 import Services from './services/Services'
@@ -81,8 +83,9 @@ export default function App() {
   const drawer = useRef(null)
   const { pathname } = useLocation()
   const [health, refresh] = useHealth()
+  const incident = useMatch('/incidents/:id')
   const services = useMatch('/services/:id?')
-  const page = pages.find(([path]) => path === (services ? '/services' : pathname))
+  const page = pages.find(([path]) => path === (incident ? '/incidents' : services ? '/services' : pathname))
   useEffect(() => { drawer.current?.open && drawer.current.close() }, [pathname])
   if (!page) return <Navigate to="/" replace />
   const [, name, Icon, description] = page
@@ -101,7 +104,8 @@ export default function App() {
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-5 py-8 sm:p-10">
-        {pathname === '/alert-rules' || pathname === '/alerts' ?
+        {incident ? <IncidentDetail key={incident.params.id} id={incident.params.id} /> :
+          pathname === '/incidents' ? <Incidents /> : pathname === '/alert-rules' || pathname === '/alerts' ?
           <Alerts key={pathname} rules={pathname === '/alert-rules'} /> : pathname === '/logs' ? <LogExplorer /> : services ? <Services id={services.params.id} /> : <>
         <div className="mb-7 flex items-center justify-between">
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{name}</h1>

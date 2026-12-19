@@ -4,6 +4,7 @@ exports.notFound = (req, res) => res.status(404).json({ error: 'Route not found'
 
 exports.handleError = (err, req, res, next) => {
   if (res.headersSent) return next(err)
+  if (err.incidentStatus) return res.status(err.incidentStatus).json({ error: err.message })
   if (err.code === 11000 && err.keyPattern?.service && err.keyPattern?.name) {
     return res.status(409).json({ error: 'This service already has a rule with that name.' })
   }

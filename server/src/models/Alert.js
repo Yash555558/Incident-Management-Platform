@@ -6,6 +6,7 @@ const statuses = [...open, 'RESOLVED']
 const ref = model => ({ type: mongoose.Schema.Types.ObjectId, ref: model, required: true })
 
 const schema = new mongoose.Schema({
+  incidentPending: { type: Boolean, select: false },
   rule: ref('AlertRule'), service: ref('Service'), owner: ref('User'),
   serviceName: String, environment: String,
   title: { type: String, required: true },
@@ -22,6 +23,7 @@ const schema = new mongoose.Schema({
   evidence: [ref('Log')],
 }, { timestamps: true, versionKey: false })
 
+schema.index({ incidentPending: 1 }, { sparse: true })
 schema.index({ rule: 1 }, { unique: true, partialFilterExpression: { status: { $in: open } } })
 schema.index({ owner: 1, lastDetectedAt: -1, _id: -1 })
 schema.index({ owner: 1, status: 1, severity: 1 })

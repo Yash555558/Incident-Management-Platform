@@ -64,7 +64,7 @@ The server generates 32 random bytes with Node crypto and stores a unique SHA-25
 
 Metadata redaction walks arrays and objects, normalizes field names and masks common password, cookie, authorization, credential, API key and token fields. String processing masks recognizable OpsPulse keys, bearer/basic credentials, JWT-like values and some inline assignments. It cannot reliably identify arbitrary secrets, encoded values, personal data or every free-form message. It may also mask harmless values. Prefer a small allowlist of safe fields at the source. Do not send raw headers, full request bodies or credentials.
 
-Service deletion removes the service and then its logs. Cleanup is not transactional with concurrent writes. Reads require a currently owned service. There is no automatic retention window, deduplication or full-text index. Literal searches and offset pagination are intended for modest volumes. Ingestion evaluates [automated alert rules](alerts.md). Service status remains manual and incidents are not created.
+Service deletion removes the service and then its logs. Cleanup is not transactional with concurrent writes. Reads require a currently owned service. There is no automatic retention window, deduplication or full-text index. Literal searches and offset pagination are intended for modest volumes. Ingestion evaluates [automated alert rules](alerts.md). Service status remains manual. New alerts enter the [incident workflow](incidents.md).
 
 ## Development demo
 

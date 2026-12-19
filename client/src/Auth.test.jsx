@@ -13,6 +13,12 @@ vi.mock('./services/catalog', async importOriginal => ({
     services: [], summary: { total: 0, counts: {} }, pagination: { total: 0, page: 1, pages: 0 },
   } }) },
 }))
+vi.mock('./alerts/catalog', async importOriginal => ({
+  ...await importOriginal(),
+  api: { get: async () => ({ data: {
+    incidents: [], services: [], counts: {}, pagination: { page: 1, pages: 0 },
+  } }) },
+}))
 vi.mock('./useHealth', () => ({ useHealth: () => [{}, vi.fn()] }))
 
 const session = { data: { user: { fullName: 'Alex Morgan' } } }
