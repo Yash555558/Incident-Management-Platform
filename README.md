@@ -341,13 +341,25 @@ See [docs/testing.md](docs/testing.md) for the full module breakdown and bug-fix
 
 ## 15. Screenshots and Demonstration
 
-No screenshots are committed yet. Capture and place genuine screenshots from your running local or deployed instance before final submission:
+### Authentication
+| Login Page | Registration Page |
+| --- | --- |
+| ![OpsPulse Login Page](docs/Login-Page.png) | ![OpsPulse Registration Page](docs/Register-Page.png) |
 
-- [ ] **Overview Dashboard:** KPI cards, MTTA/MTTR, Incident Trends, Alert Severity Donut, Service Health table.
-- [ ] **Service Details & API Key Panel:** Registered `Payment API` with masked/generated key dialog.
-- [ ] **Log Explorer:** Filtered `ERROR` logs and inspected log metadata modal.
-- [ ] **Alert Rules & Alert Center:** Threshold rule editor and triggered `CRITICAL` alert.
-- [ ] **Incident Detail & Activity Timeline:** `INC-0001` showing `SYSTEM` and `USER` timeline events and resolution summary.
+### Overview Dashboard
+![OpsPulse Overview Dashboard](docs/Overview-Page.png)
+
+### Services & Log Explorer
+| Services Registry | Log Explorer |
+| --- | --- |
+| ![OpsPulse Services Page](docs/Services-Page.png) | ![OpsPulse Log Explorer Page](docs/Log-Explorer-Page.png) |
+
+### Alerting & Incidents
+| Alert Rules | Alert Center |
+| --- | --- |
+| ![OpsPulse Alert Rules Page](docs/Alert-Rules-Page.png) | ![OpsPulse Alert Centre Page](docs/Alert-Centre-Page.png) |
+
+![OpsPulse Incidents Page](docs/Incidents-Page.png)
 
 ---
 
@@ -355,13 +367,13 @@ No screenshots are committed yet. Capture and place genuine screenshots from you
 
 Primary implementation, debugging, and test verification were carried out using **T3 Code** (with Codex / Gemini models) as an engineering pair-programmer.
 
-> **Action required before submission:** Add your 3–5 genuine **CodeZero** session activities below using only actual prompts, reviewed files, and outcomes from your CodeZero sessions (or attach CodeZero session screenshots):
->
-> 1. **Activity 1 — Architecture Analysis:** *Pending your CodeZero session notes.*
-> 2. **Activity 2 — Authentication & API Security Review:** *Pending your CodeZero session notes.*
-> 3. **Activity 3 — Alert Engine & Duplicate Prevention Analysis:** *Pending your CodeZero session notes.*
-> 4. **Activity 4 — Automated Testing & Edge-Case Review:** *Pending your CodeZero session notes.*
-> 5. **Activity 5 — Code Quality & Refactoring:** *Pending your CodeZero session notes.*
+### Analysis & Review Screenshots
+- **Architecture Analysis:**
+  ![Architecture Analysis](docs/01-architecture-analysis.png)
+- **Authentication & API Security Review:**
+  ![Security Review](docs/02-security-review.png)
+- **Alert Engine & Duplicate Prevention Analysis:**
+  ![Alert Engine Findings](docs/03-alert-engine-findings.png)
 
 ---
 
