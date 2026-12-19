@@ -27,7 +27,7 @@ Create a **Web Service** on Render connected to the GitHub repository:
 | `PORT` | Provided automatically by Render (bound dynamically in `server.js`) |
 | `MONGODB_URI` | Your MongoDB Atlas connection string |
 | `JWT_SECRET` | Random secret (`>= 32` characters, e.g. `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`) |
-| `CLIENT_ORIGIN` | Your exact Vercel frontend URL without trailing slash (e.g., `https://your-app.vercel.app`) |
+| `CLIENT_ORIGIN` | `https://incident-management-platform-bay.vercel.app` (exact Vercel frontend URL without trailing slash) |
 
 Note: `server/src/server.js` automatically enables `app.set('trust proxy', 1)` when `NODE_ENV=production` so `express-rate-limit` accurately identifies client IPs behind Render's reverse proxy.
 
@@ -49,7 +49,7 @@ Configuring a reverse-proxy rewrite in `client/vercel.json` keeps `/api/*` **sam
 ```json
 {
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "https://<your-render-service>.onrender.com/api/$1" },
+    { "source": "/api/(.*)", "destination": "https://opspulse-api-wzz1.onrender.com/api/$1" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
@@ -57,5 +57,5 @@ Configuring a reverse-proxy rewrite in `client/vercel.json` keeps `/api/*` **sam
 
 1. Deploy Render first to obtain your live backend URL.
 2. Add the `/api/(.*)` rewrite rule above to `client/vercel.json` before `/(.*) -> /index.html`.
-3. Set `CLIENT_ORIGIN` on Render to your exact Vercel URL (`https://<your-vercel-app>.vercel.app`).
+3. Set `CLIENT_ORIGIN` on Render to your exact Vercel URL (`https://incident-management-platform-bay.vercel.app`).
 4. Deploy Vercel and verify `/api/health`, registration/login, **Launch Interactive Demo** (auto-seeds `demo@opspulse.com` on first launch if empty, or run `OPSPULSE_ALLOW_DEMO_SEED=1 npm run seed:demo`), cookie persistence on page refresh, and client-side routes (`/services`, `/incidents`, `/logs`, `/alerts`).

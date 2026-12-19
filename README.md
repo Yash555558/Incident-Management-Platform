@@ -8,6 +8,12 @@
 
 **OpsPulse** is a full-stack MERN incident management and service observability platform built for software engineering and DevOps teams. It unifies service registration, API-key-authenticated log ingestion, configurable threshold alerting, automated incident creation, developer investigation workflows, and MongoDB-aggregated operational analytics in a single console.
 
+### Live Deployment
+- **Frontend (Vercel):** [https://incident-management-platform-bay.vercel.app](https://incident-management-platform-bay.vercel.app)
+- **Backend API (Render):** [https://opspulse-api-wzz1.onrender.com](https://opspulse-api-wzz1.onrender.com)
+- **Health Check:** [https://opspulse-api-wzz1.onrender.com/api/health](https://opspulse-api-wzz1.onrender.com/api/health)
+- **GitHub Repository:** [https://github.com/Yash555558/Incident-Management-Platform](https://github.com/Yash555558/Incident-Management-Platform)
+
 ---
 
 ## 1. Overview
