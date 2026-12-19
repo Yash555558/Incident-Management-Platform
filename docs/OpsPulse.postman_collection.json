@@ -1,0 +1,51 @@
+{
+  "info": {
+    "name": "OpsPulse - Payment API ingestion",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Payment gateway timeout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/ingest/logs",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"severity\": \"ERROR\",\n  \"message\": \"Payment gateway connection timeout\",\n  \"source\": \"payment-controller\",\n  \"metadata\": {\n    \"statusCode\": 504,\n    \"responseTime\": 3500,\n    \"endpoint\": \"/api/payments/process\"\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Event accepted\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Receipt includes an ID\", () => pm.expect(pm.response.json().id).to.be.a(\"string\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

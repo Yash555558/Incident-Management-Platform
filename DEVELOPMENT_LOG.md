@@ -20,3 +20,15 @@ UI tests used jsdom and mocked responses. The proxy check supplied the session c
 ### Browser verification follow-up
 
 An incognito browser session against isolated MongoDB verified creation with Unknown status, listing, edits to description and status, details, description search, environment and status filters, invalid URL rejection, duplicate rejection and confirmed deletion. The list returned to zero services. Inspected the desktop list at 1280 px, tablet navigation at 768 px, mobile list and deletion at 390 px, details at 375 px and the edit dialog at 320 px. These were simulated browser widths. Two-account API tests verified ownership isolation. The rerun passed 25 backend tests, nine frontend tests and the production build.
+
+## 2026-12-19 | Milestone 4 | Service keys, log ingestion and Log Explorer
+
+Implemented owner-only key changes on the service document, a dedicated ingestion route with header authentication and rate limits, structured metadata redaction, owner-scoped queries and a responsive explorer with event details. Added a development-only HTTP demo script and a reusable Postman collection with empty credentials. See the [ingestion guide](docs/log-ingestion.md) for contracts and limits.
+
+### Verification
+
+- Server npm test passed 35 tests in five suites with isolated MongoDB. Coverage includes key confidentiality, rotation and revocation, invalid input, request size, throttling, ownership, literal search, date and severity filters, paging, cleanup and the actual demo script.
+- Client npm test passed 12 tests in three suites. The production build transformed 2,325 modules. The JS bundle was 371.66 kB (120.87 kB gzip).
+- Signed into an isolated browser session, created Payment API in Development and generated its key on Service Details. Ran the Postman collection locally with Newman because the desktop automation helper was unavailable. Port 5096 was used for Express and 5196 for Vite to avoid the occupied defaults.
+- The timeout event returned 201 and both collection assertions passed. An additional 28 demo events produced pages of 25 and four. ERROR returned eight events. Searching connection timeout returned one. The event detail showed payment-controller, statusCode 504, responseTime 3500 and endpoint /api/payments/process. Inspected the explorer and event dialog at mobile width as well.
+- Rotated and revoked the keys through the browser. Replaying each invalidated key through Newman returned 401. A direct MongoDB count confirmed exactly one matching payment error before teardown. The temporary database and test servers were stopped. Nothing was seeded into the developer database.

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, Plus } from 'lucide-react'
 import { api, message } from './catalog'
+import ApiKeyPanel from './ApiKeyPanel'
 import ServiceCard from './ServiceCard'
 import ServiceDialog from './ServiceDialog'
 import ServiceList from './ServiceList'
@@ -61,7 +62,10 @@ export default function Services({ id }) {
       {id ? <Link className="secondary" to="/services"><ArrowLeft size={16} />All services</Link> :
         <button className="primary" onClick={() => setDialog({ action: 'create' })}><Plus size={18} />Add service</button>}
     </div>
-    {id ? feedback || <ServiceCard item={data.service} detail open={setDialog} /> :
+    {id ? feedback || <>
+      <ServiceCard item={data.service} detail open={setDialog} />
+      <ApiKeyPanel key={id} item={data.service} />
+    </> :
       <ServiceList data={data} params={params} setParams={setParams} open={setDialog}>{feedback}</ServiceList>}
     {dialog && <ServiceDialog {...dialog} close={() => setDialog(null)} saved={saved} />}
     {notice && <div role="status" className="panel fixed right-5 bottom-5 z-20 px-5 py-4 text-sm text-emerald-300 shadow-xl">{notice}</div>}

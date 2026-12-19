@@ -1,6 +1,6 @@
 # OpsPulse
 
-Incident management and service monitoring for operations teams. The console supports registration, persistent sign-in and an owner-scoped service registry. The health endpoint remains public. Incidents, logs and alert rules are navigation placeholders. See the [development log](DEVELOPMENT_LOG.md) for verification results.
+Incident management and service monitoring for operations teams. The console supports registration, persistent sign-in and an owner-scoped service registry. The health endpoint remains public. The [log ingestion guide](docs/log-ingestion.md) covers service keys, the Log Explorer, Postman requests and local demo events. Incidents and alert rules are navigation placeholders. See the [development log](DEVELOPMENT_LOG.md) for verification results.
 
 ## Local setup
 
@@ -65,7 +65,7 @@ Invalid input returns 400, absent sessions return 401 and rejected CSRF checks r
 
 GET http://localhost:5000/api/health returns 200 when Mongoose is connected and 503 while disconnected. The console checks every 30 seconds and on manual refresh. If the initial database connection fails, correct the connection settings or start MongoDB and restart Express. Missing or malformed configuration stops startup.
 
-- Run `npm test` in server for Jest and Supertest coverage of health and error responses. Authentication and service tests start an isolated MongoDB process using mongodb-memory-server-core. The first run downloads and caches MongoDB 8.0.12 unless MONGOMS_SYSTEM_BINARY points to a local executable. No application data is used.
+- Run `npm test` in server for Jest and Supertest coverage of health and error responses. Authentication, service and ingestion tests start an isolated MongoDB process using mongodb-memory-server-core. The first run downloads and caches MongoDB 8.0.12 unless MONGOMS_SYSTEM_BINARY points to a local executable. No application data is used.
 - Run `npm test` in client for Vitest and React Testing Library checks with mocked API responses.
 - Run `npm start` in server to launch without watch mode.
 - Run `npm run build` in client to generate the production bundle.
@@ -75,4 +75,4 @@ GET http://localhost:5000/api/health returns 200 when Mongoose is connected and 
 - client/src contains the React Router shell, Axios health hook and Tailwind styles.
 - server/src/app.js assembles Express without opening a socket. server.js owns startup and shutdown.
 - Routes dispatch to controllers. Services handle domain logic. Configuration isolates environment validation and Mongoose access.
-- Middleware normalizes errors. Models persist users, sessions and services. Zod validators check authentication and service requests.
+- Middleware normalizes errors. Models persist users, sessions, services and logs. Zod validators check authentication, service and log requests.

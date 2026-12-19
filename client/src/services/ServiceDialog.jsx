@@ -105,7 +105,7 @@ export default function ServiceDialog({ action, item, close, saved }) {
       </div>
       {deleting ? <div className="space-y-3 break-words">
         <TriangleAlert className="text-rose-300" />
-        <p>Delete <strong>{item.name}</strong> from {item.environment}? This cannot be undone.</p>
+        <p>Delete <strong>{item.name}</strong> from {item.environment}? This also deletes its logs and ingestion key. This cannot be undone.</p>
       </div> : <Fields item={item} />}
       {error && <p role="alert" className="text-amber-300">{error}</p>}
       <div className="flex justify-end gap-3 border-t border-slate-700 pt-4">

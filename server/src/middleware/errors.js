@@ -13,6 +13,7 @@ exports.handleError = (err, req, res, next) => {
   if (err instanceof ZodError) {
     return res.status(400).json({ error: 'Invalid input', fields: err.issues.map(i => i.path.join('.')) })
   }
+  if (err.status === 415) return res.status(415).json({ error: 'Unsupported request encoding' })
   if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'Invalid JSON' })
   if (err.type === 'entity.too.large') return res.status(413).json({ error: 'Payload too large' })
   console.error('Unhandled request error', req.method, err.name)
