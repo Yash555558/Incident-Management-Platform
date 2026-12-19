@@ -8,5 +8,6 @@ const { rules, alerts } = require('./alerts')
 router.use('/alert-rules', rules)
 router.use('/alerts', alerts)
 router.use('/incidents', require('./incidents'))
+router.use('/dashboard', require('./dashboard'))
 router.get('/health', health)
 module.exports = router

@@ -13,4 +13,5 @@ const schema = new mongoose.Schema({
   timestamp: { type: Date, default: Date.now },
 }, { versionKey: false })
 schema.index({ incident: 1, sequence: 1 }, { unique: true })
+schema.index({ incident: 1, timestamp: -1, sequence: -1 })
 module.exports = mongoose.model('IncidentActivity', schema)

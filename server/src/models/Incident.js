@@ -31,6 +31,7 @@ schema.index({ owner: 1, service: 1, rule: 1 }, { unique: true,
 schema.index({ 'links.alert': 1 }, { unique: true, partialFilterExpression: { 'links.alert': { $exists: true } } })
 schema.index({ owner: 1, status: 1, severity: 1 })
 schema.index({ owner: 1, createdAt: -1, _id: -1 })
+schema.index({ owner: 1, resolvedAt: -1 }, { sparse: true })
 schema.index({ owner: 1, service: 1, updatedAt: -1 })
 schema.statics.statuses = statuses
 schema.statics.open = open

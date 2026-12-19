@@ -52,3 +52,12 @@ Added automatic correlation by owner, service and rule, independent manual incid
 - In an isolated MongoDB 8.0.12 environment, registered Payment API with the Production label, generated a temporary key and configured Payment API Failure for five ERROR events within ten minutes at CRITICAL severity. Newman ran the Postman collection five times against Express on port 5096. All requests returned 201 and all ten assertions passed.
 - The browser showed one critical alert and automatic incident INC-0001. Acknowledged, started investigation, added a gateway note, resolved with a summary and verified Alert Center showed one resolved alert and zero active alerts. Inspected the linked 504 timeout evidence and the mobile layout at 390 x 844. The UI showed six seconds to acknowledgement and 16 seconds to resolution.
 - Created manual incident INC-0002 separately. MongoDB contained five logs, one alert, two incidents and seven activities at teardown. Revoked the test key and stopped the temporary servers and database. No development or production records were cleared.
+
+
+## Milestone 7 — Analytics Dashboard
+
+- Added backend analytics module (`validators/dashboard.js`, `services/dashboard.js`, `controllers/dashboard.js`, `routes/dashboard.js`) under `/api/dashboard/*` using owner-scoped MongoDB aggregation pipelines and zero-filled UTC time-series buckets (`24h`, `7d`, `30d`, `custom` up to 90 days).
+- Added sparse `resolvedAt` index on `Incident` and timestamp index on `IncidentActivity`.
+- Replaced static Overview in `client/src/App.jsx` with `client/src/dashboard/Dashboard.jsx` featuring KPI cards, MTTA/MTTR indicators, Recharts incident trends, alert severity donut, log volume/error area chart, service health table (explicitly labeled as manual status), recent incident activity, recent critical alerts, quick actions, `AbortController` cancellation, loading skeletons, empty state, and error retry.
+- Added development-only `server/scripts/demo-seed.js` (`npm run demo:seed`) scoped to a dedicated demo user.
+- Verified 58/58 backend tests (`tests/dashboard.test.js` + all existing suites), 21/21 frontend tests (`src/dashboard/Dashboard.test.jsx` + all existing suites), and Vite production build (`client/dist`).

@@ -1,6 +1,6 @@
 # OpsPulse
 
-Incident management and service monitoring for operations teams. The console supports registration, persistent sign-in and an owner-scoped service registry. The health endpoint remains public. The [log ingestion guide](docs/log-ingestion.md) covers service keys, the Log Explorer, Postman requests and local demo events. [Automated alerts](docs/alerts.md) explains threshold rules, the Alert Center, testing and failure recovery. [Incident management](docs/incidents.md) covers automatic correlation, manual incidents, investigation notes, resolution and reconciliation. See the [development log](DEVELOPMENT_LOG.md) for verification results.
+Incident management and service monitoring for operations teams. The console supports registration, persistent sign-in and an owner-scoped service registry. The health endpoint remains public. The [log ingestion guide](docs/log-ingestion.md) covers service keys, the Log Explorer, Postman requests and local demo events. [Automated alerts](docs/alerts.md) explains threshold rules, the Alert Center, testing and failure recovery. [Incident management](docs/incidents.md) covers automatic correlation, manual incidents, investigation notes, resolution and reconciliation. [Analytics dashboard](docs/dashboard.md) covers MongoDB aggregation endpoints, MTTA/MTTR formulas, date-range filtering and demo seeding. See the [development log](DEVELOPMENT_LOG.md) for verification results.
 
 ## Local setup
 
