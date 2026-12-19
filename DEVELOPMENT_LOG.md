@@ -1,5 +1,21 @@
 # OpsPulse development log
 
+## 2026-12-19 | Milestone 1 | Foundation and project scaffolding
+
+Initialized the OpsPulse MERN monorepo (`client/` and `server/`) with React, Vite, Tailwind CSS v4, Express, Mongoose, and Zod environment validation (`9b055bd`).
+
+- Added backend scaffolding under `server/src/` (`app.js`, `server.js`, `config/env.js`, `config/database.js`, `middleware/errors.js`, `routes/index.js`, `controllers/health.js`, `services/health.js`) exposing `/api/health` with graceful shutdown and database status reporting.
+- Added frontend scaffolding under `client/src/` (`main.jsx`, `App.jsx`, `useHealth.js`, `style.css`) with the Vite `/api` development proxy (`client/vite.config.js`).
+- Added initial health endpoint tests (`server/tests/health.test.js`), `.env.example`, `.gitignore`, and project `README.md`.
+
+## 2026-12-19 | Milestone 2 | JWT authentication and protected routes
+
+Implemented user registration, login, logout, session validation, and protected frontend routes (`d13057a`).
+
+- Added `User` and `Session` Mongoose models, Zod auth validators, auth service/controller/routes (`/api/auth/register`, `/api/auth/login`, `/api/auth/logout`, `/api/auth/me`), and `requireUser` middleware backed by `bcrypt` password hashing, HS256 JWTs in HTTP-only cookies, MongoDB session revocation, rate limiting, and Origin/CSRF checks.
+- Added frontend authentication context and pages (`client/src/Auth.jsx`, `client/src/AuthPage.jsx`, `client/src/useAuth.js`) wrapping protected workspace routes in `client/src/App.jsx`.
+- Added backend and frontend test coverage (`server/tests/auth.test.js`, `server/tests/env.test.js`, `client/src/Auth.test.jsx`) and updated `server/tests/health.test.js`.
+
 ## 2026-12-19 | Milestone 3 | Service management
 
 Added service registration, owner-specific lists and details, manual status updates and confirmed deletion. The React pages use the existing authenticated shell, cookie session and CSRF header. Search, filters, sorting and page selection are stored in the URL. Editing sends only changed fields.
